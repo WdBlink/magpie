@@ -211,7 +211,7 @@ func jevState(prev before, effort bool, text string) map[string]string {
 // group's own instructions (before.Prompt) and which kind the message is
 // by them.
 func intentAsk(prev before) string {
-	q := "The `message` is what a user asked an AI assistant. Which kind of request fits it best?"
+	q := "The `message` is what a user asked an AI assistant. " + delegatedWork + "Which kind of request fits it best?"
 	if p := strings.TrimSpace(prev.Prompt); p != "" {
 		q = p + "\n\nBy these instructions, which kind is the `message`?"
 	}
@@ -263,7 +263,7 @@ func levelAsk(prev before, work bool) string {
 }
 
 func effortAsk(prev before) string {
-	q := "How much reasoning does an AI assistant need to handle the `message` well?"
+	q := "How much reasoning does an AI assistant need to handle the `message` well? " + delegatedWork
 	if prev.Effort != "" {
 		q += " A message that only carries on from the user's message before it (go on, yes, do it) needs what that one did, `previous_message_reasoning` (low, medium, high or xhigh)."
 	}
